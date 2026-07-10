@@ -1,5 +1,46 @@
 @extends('frontend.websiteLatest')
 
+@php
+  $followSuggestions = array_fill(0, 5, [
+    'image' => 'theme_assets/images/user-follow-1.png',
+    'name' => 'Anisa Keena',
+    'role' => 'Designer',
+  ]);
+
+  $postContent = 'Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum eligendi molestiae eaque maxime laudantium odit eos, laborum nihil, rerum temporibus quaerat unde, qui magni repudiandae deserunt. Exercitationem ab quaerat at!';
+  $feedPosts = [
+    [
+      'avatar' => 'theme_assets/images/Ellipse-user.png',
+      'name' => 'Danny Quinn',
+      'publishedAt' => '5 hrs',
+      'image' => 'theme_assets/images/news-feed-1.png',
+    ],
+    [
+      'avatar' => 'theme_assets/images/Ellipse 14@2x.png',
+      'name' => 'Stanley Burton',
+      'publishedAt' => '5 hrs',
+      'image' => 'theme_assets/images/Rectangle 56@2x.png',
+    ],
+    [
+      'avatar' => 'theme_assets/images/Profile Picture@2x.png',
+      'name' => 'Jason Gutierrez',
+      'publishedAt' => '5 hrs',
+      'image' => 'theme_assets/images/Rectangle 57@2x.png',
+    ],
+    [
+      'avatar' => 'theme_assets/images/jesus-2.png',
+      'name' => 'Jesus Cooper',
+      'publishedAt' => '5 hrs',
+      'image' => 'theme_assets/images/soccar.png',
+    ],
+    [
+      'avatar' => 'theme_assets/images/Ellipse 31.png',
+      'name' => 'Aneesa Keena',
+      'publishedAt' => '5 hrs',
+      'image' => 'theme_assets/images/trash-card.png',
+    ],
+  ];
+@endphp
 
 @section('content')
 <section class="user__profile__section__center">
@@ -104,81 +145,13 @@
                     <i class="fa-solid fa-arrow-right"></i>
                   </div>
                   <div class="row user-slider">
-                    <div class="col-md-3">
-                      <div class="b-radious">
-                        <div class="follow-user-1">
-                          <img src="{{ asset('theme_assets/images/user-follow-1.png') }}" alt="">
-                        </div>
-                        <div class="user-arrow">
-                          <img src="{{ asset('theme_assets/images/user-arrow.svg') }}" alt="">
-                        </div>
-                        <div class="user-name">
-                          <h4>Anisa Keena</h4>
-                          <p>Designer</p>
-                          <a href="#">Follow</a>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-3">
-                      <div class="b-radious">
-                        <div class="follow-user-1">
-                          <img src="{{ asset('theme_assets/images/user-follow-1.png') }}" alt="">
-                        </div>
-                        <div class="user-arrow">
-                          <img src="{{ asset('theme_assets/images/user-arrow.svg') }}" alt="">
-                        </div>
-                        <div class="user-name">
-                          <h4>Anisa Keena</h4>
-                          <p>Designer</p>
-                          <a href="#">Follow</a>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-3">
-                      <div class="b-radious">
-                        <div class="follow-user-1">
-                          <img src="{{ asset('theme_assets/images/user-follow-1.png') }}" alt="">
-                        </div>
-                        <div class="user-arrow">
-                          <img src="{{ asset('theme_assets/images/user-arrow.svg') }}" alt="">
-                        </div>
-                        <div class="user-name">
-                          <h4>Anisa Keena</h4>
-                          <p>Designer</p>
-                          <a href="#">Follow</a>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-3">
-                      <div class="b-radious">
-                        <div class="follow-user-1">
-                          <img src="{{ asset('theme_assets/images/user-follow-1.png') }}" alt="">
-                        </div>
-                        <div class="user-arrow">
-                          <img src="{{ asset('theme_assets/images/user-arrow.svg') }}" alt="">
-                        </div>
-                        <div class="user-name">
-                          <h4>Anisa Keena</h4>
-                          <p>Designer</p>
-                          <a href="#">Follow</a>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="col-md-3">
-                      <div class="b-radious">
-                        <div class="follow-user-1">
-                          <img src="{{ asset('theme_assets/images/user-follow-1.png') }}" alt="">
-                        </div>
-                        <div class="user-arrow">
-                          <img src="{{ asset('theme_assets/images/user-arrow.svg') }}" alt="">
-                        </div>
-                        <div class="user-name">
-                          <h4>Anisa Keena</h4>
-                          <p>Designer</p>
-                          <a href="#">Follow</a>
-                        </div>
-                      </div>
-                    </div>
+                    @foreach ($followSuggestions as $suggestion)
+                      <x-frontend.follow-user-card
+                        :image="$suggestion['image']"
+                        :name="$suggestion['name']"
+                        :role="$suggestion['role']"
+                      />
+                    @endforeach
                   </div>
                 </div>
               </div>
@@ -191,366 +164,15 @@
             </div>
           </div>
         </div>
-        <div class="main-desh-screen">
-          <div class="desh-screen">
-            <div class="user-img-profile">
-              <div class="round-img">
-                <img src="{{ asset('theme_assets/images/Ellipse-user.png') }}" alt="">
-              </div>
-              <div class="user-info-desh">
-                <h5>Danny Quinn</h5>
-                <p>5 hrs</p>
-              </div>
-            </div>
-            <div class="desh-dots">
-              <img src="{{ asset('theme_assets/images/desh-dots.svg') }}" alt="">
-            </div>
-          </div>
-          <div class="user-bio">
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum eligendi molestiae eaque maxime laudantium odit eos, laborum nihil, rerum temporibus quaerat unde, qui magni repudiandae deserunt. Exercitationem ab quaerat at!</p>
-          </div>
-          <div class="user-news-feed-sec">
-            <img src="{{ asset('theme_assets/images/news-feed-1.png') }}" alt="">
-            <div class="public-rating-flex">
-              <div class="sub-flex">
-                <div class="img-1-aling">
-                  <img src="{{ asset('theme_assets/images/like-heart.svg') }}" alt="">
-                </div>
-                <div class="img-2-aling">
-                  <img src="{{ asset('theme_assets/images/thumbnail.svg') }}" alt="">
-                  <p>145 others</p>
-                </div>
-              </div>
-              <div class="left-flex">
-                <div class="tool-1">
-                  <img src="{{ asset('theme_assets/images/black-message.svg') }}" alt="">
-                  <p>55 messages</p>
-                </div>
-                <div class="tool-2">
-                  <img src="{{ asset('theme_assets/images/site-tool.svg') }}" alt="">
-                  <p>Shares</p>
-                </div>
-              </div>
-            </div>
-            <div class="like-comment">
-              <div class="like">
-                <img src="{{ asset('theme_assets/images/like-btn.svg') }}" alt="">
-                <p>Like</p>
-              </div>
-              <div class="comment">
-                <img src="{{ asset('theme_assets/images/red-message.svg') }}" alt="">
-                <p>Comment</p>
-              </div>
-              <div class="share">
-                <img src="{{ asset('theme_assets/images/red-chain.svg') }}" alt="">
-                <p>Share</p>
-              </div>
-            </div>
-          </div>
-          <div class="search-share">
-            <div class="search-p-user">
-              <img src="{{ asset('theme_assets/images/profile-user.png') }}" alt="">
-            </div>
-            <div class="search-bar-nav">
-              <div class="mb-3">
-                <!-- <label for="exampleFormControlInput9" class="form-label">Email address</label> -->
-                <input type="email" class="form-control" id="exampleFormControlInput9" placeholder="write a comment.....">
-              </div>
-            </div>
-            <div class="paper-plan-share">
-              <img src="{{ asset('theme_assets/images/paper-plan.svg') }}" alt="">
-            </div>
-          </div>
-        </div>
-        <!-- ############################## -->
-        <div class="main-desh-screen">
-          <div class="desh-screen">
-            <div class="user-img-profile">
-              <div class="round-img">
-                <img src="{{ asset('theme_assets/images/Ellipse 14@2x.png') }}" alt="">
-              </div>
-              <div class="user-info-desh">
-                <h5>Stanley Burton</h5>
-                <p>5 hrs</p>
-              </div>
-            </div>
-            <div class="desh-dots">
-              <img src="{{ asset('theme_assets/images/desh-dots.svg') }}" alt="">
-            </div>
-          </div>
-          <div class="user-bio">
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum eligendi molestiae eaque maxime laudantium odit eos, laborum nihil, rerum temporibus quaerat unde, qui magni repudiandae deserunt. Exercitationem ab quaerat at!</p>
-          </div>
-          <div class="user-news-feed-sec">
-            <img src="{{ asset('theme_assets/images/Rectangle 56@2x.png') }}" alt="">
-            <div class="public-rating-flex">
-              <div class="sub-flex">
-                <div class="img-1-aling">
-                  <img src="{{ asset('theme_assets/images/like-heart.svg') }}" alt="">
-                </div>
-                <div class="img-2-aling">
-                  <img src="{{ asset('theme_assets/images/thumbnail.svg') }}" alt="">
-                  <p>145 others</p>
-                </div>
-              </div>
-              <div class="left-flex">
-                <div class="tool-1">
-                  <img src="{{ asset('theme_assets/images/black-message.svg') }}" alt="">
-                  <p>55 messages</p>
-                </div>
-                <div class="tool-2">
-                  <img src="{{ asset('theme_assets/images/site-tool.svg') }}" alt="">
-                  <p>Shares</p>
-                </div>
-              </div>
-            </div>
-            <div class="like-comment">
-              <div class="like">
-                <img src="{{ asset('theme_assets/images/like-btn.svg') }}" alt="">
-                <p>Like</p>
-              </div>
-              <div class="comment">
-                <img src="{{ asset('theme_assets/images/red-message.svg') }}" alt="">
-                <p>Comment</p>
-              </div>
-              <div class="share">
-                <img src="{{ asset('theme_assets/images/red-chain.svg') }}" alt="">
-                <p>Share</p>
-              </div>
-            </div>
-          </div>
-          <div class="search-share">
-            <div class="search-p-user">
-              <img src="{{ asset('theme_assets/images/profile-user.png') }}" alt="">
-            </div>
-            <div class="search-bar-nav">
-              <div class="mb-3">
-                <!-- <label for="exampleFormControlInput9" class="form-label">Email address</label> -->
-                <input type="email" class="form-control" id="exampleFormControlInput9" placeholder="write a comment.....">
-              </div>
-            </div>
-            <div class="paper-plan-share">
-              <img src="{{ asset('theme_assets/images/paper-plan.svg') }}" alt="">
-            </div>
-          </div>
-        </div>
-        <!-- ########################################## -->
-        <div class="main-desh-screen">
-          <div class="desh-screen">
-            <div class="user-img-profile">
-              <div class="round-img">
-                <img src="{{ asset('theme_assets/images/Profile Picture@2x.png') }}" alt="">
-              </div>
-              <div class="user-info-desh">
-                <h5>Jason Gutierrez</h5>
-                <p>5 hrs</p>
-              </div>
-            </div>
-            <div class="desh-dots">
-              <img src="{{ asset('theme_assets/images/desh-dots.svg') }}" alt="">
-            </div>
-          </div>
-          <div class="user-bio">
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum eligendi molestiae eaque maxime laudantium odit eos, laborum nihil, rerum temporibus quaerat unde, qui magni repudiandae deserunt. Exercitationem ab quaerat at!</p>
-          </div>
-          <div class="user-news-feed-sec">
-            <img src="{{ asset('theme_assets/images/Rectangle 57@2x.png') }}" alt="">
-            <div class="public-rating-flex">
-              <div class="sub-flex">
-                <div class="img-1-aling">
-                  <img src="{{ asset('theme_assets/images/like-heart.svg') }}" alt="">
-                </div>
-                <div class="img-2-aling">
-                  <img src="{{ asset('theme_assets/images/thumbnail.svg') }}" alt="">
-                  <p>145 others</p>
-                </div>
-              </div>
-              <div class="left-flex">
-                <div class="tool-1">
-                  <img src="{{ asset('theme_assets/images/black-message.svg') }}" alt="">
-                  <p>55 messages</p>
-                </div>
-                <div class="tool-2">
-                  <img src="{{ asset('theme_assets/images/site-tool.svg') }}" alt="">
-                  <p>Shares</p>
-                </div>
-              </div>
-            </div>
-            <div class="like-comment">
-              <div class="like">
-                <img src="{{ asset('theme_assets/images/like-btn.svg') }}" alt="">
-                <p>Like</p>
-              </div>
-              <div class="comment">
-                <img src="{{ asset('theme_assets/images/red-message.svg') }}" alt="">
-                <p>Comment</p>
-              </div>
-              <div class="share">
-                <img src="{{ asset('theme_assets/images/red-chain.svg') }}" alt="">
-                <p>Share</p>
-              </div>
-            </div>
-          </div>
-          <div class="search-share">
-            <div class="search-p-user">
-              <img src="{{ asset('theme_assets/images/profile-user.png') }}" alt="">
-            </div>
-            <div class="search-bar-nav">
-              <div class="mb-3">
-                <!-- <label for="exampleFormControlInput9" class="form-label">Email address</label> -->
-                <input type="email" class="form-control" id="exampleFormControlInput9" placeholder="write a comment.....">
-              </div>
-            </div>
-            <div class="paper-plan-share">
-              <img src="{{ asset('theme_assets/images/paper-plan.svg') }}" alt="">
-            </div>
-          </div>
-        </div>
-        <!-- ########################################## -->
-        <div class="main-desh-screen">
-          <div class="desh-screen">
-            <div class="user-img-profile">
-              <div class="round-img">
-                <img src="{{ asset('theme_assets/images/jesus-2.png') }}" alt="">
-              </div>
-              <div class="user-info-desh">
-                <h5>Jesus Cooper</h5>
-                <p>5 hrs</p>
-              </div>
-            </div>
-            <div class="desh-dots">
-              <img src="{{ asset('theme_assets/images/desh-dots.svg') }}" alt="">
-            </div>
-          </div>
-          <div class="user-bio">
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum eligendi molestiae eaque maxime laudantium odit eos, laborum nihil, rerum temporibus quaerat unde, qui magni repudiandae deserunt. Exercitationem ab quaerat at!</p>
-          </div>
-          <div class="user-news-feed-sec">
-            <img src="{{ asset('theme_assets/images/soccar.png') }}" alt="">
-            <div class="public-rating-flex">
-              <div class="sub-flex">
-                <div class="img-1-aling">
-                  <img src="{{ asset('theme_assets/images/like-heart.svg') }}" alt="">
-                </div>
-                <div class="img-2-aling">
-                  <img src="{{ asset('theme_assets/images/thumbnail.svg') }}" alt="">
-                  <p>145 others</p>
-                </div>
-              </div>
-              <div class="left-flex">
-                <div class="tool-1">
-                  <img src="{{ asset('theme_assets/images/black-message.svg') }}" alt="">
-                  <p>55 messages</p>
-                </div>
-                <div class="tool-2">
-                  <img src="{{ asset('theme_assets/images/site-tool.svg') }}" alt="">
-                  <p>Shares</p>
-                </div>
-              </div>
-            </div>
-            <div class="like-comment">
-              <div class="like">
-                <img src="{{ asset('theme_assets/images/like-btn.svg') }}" alt="">
-                <p>Like</p>
-              </div>
-              <div class="comment">
-                <img src="{{ asset('theme_assets/images/red-message.svg') }}" alt="">
-                <p>Comment</p>
-              </div>
-              <div class="share">
-                <img src="{{ asset('theme_assets/images/red-chain.svg') }}" alt="">
-                <p>Share</p>
-              </div>
-            </div>
-          </div>
-          <div class="search-share">
-            <div class="search-p-user">
-              <img src="{{ asset('theme_assets/images/profile-user.png') }}" alt="">
-            </div>
-            <div class="search-bar-nav">
-              <div class="mb-3">
-                <!-- <label for="exampleFormControlInput9" class="form-label">Email address</label> -->
-                <input type="email" class="form-control" id="exampleFormControlInput9" placeholder="write a comment.....">
-              </div>
-            </div>
-            <div class="paper-plan-share">
-              <img src="{{ asset('theme_assets/images/paper-plan.svg') }}" alt="">
-            </div>
-          </div>
-        </div>
-        <!-- ######################################### -->
-        <div class="main-desh-screen">
-          <div class="desh-screen">
-            <div class="user-img-profile">
-              <div class="round-img">
-                <img src="{{ asset('theme_assets/images/Ellipse 31.png') }}" alt="">
-              </div>
-              <div class="user-info-desh">
-                <h5>Aneesa Keena</h5>
-                <p>5 hrs</p>
-              </div>
-            </div>
-            <div class="desh-dots">
-              <img src="{{ asset('theme_assets/images/desh-dots.svg') }}" alt="">
-            </div>
-          </div>
-          <div class="user-bio">
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Eum eligendi molestiae eaque maxime laudantium odit eos, laborum nihil, rerum temporibus quaerat unde, qui magni repudiandae deserunt. Exercitationem ab quaerat at!</p>
-          </div>
-          <div class="user-news-feed-sec">
-            <img src="{{ asset('theme_assets/images/trash-card.png') }}" alt="">
-            <div class="public-rating-flex">
-              <div class="sub-flex">
-                <div class="img-1-aling">
-                  <img src="{{ asset('theme_assets/images/like-heart.svg') }}" alt="">
-                </div>
-                <div class="img-2-aling">
-                  <img src="{{ asset('theme_assets/images/thumbnail.svg') }}" alt="">
-                  <p>145 others</p>
-                </div>
-              </div>
-              <div class="left-flex">
-                <div class="tool-1">
-                  <img src="{{ asset('theme_assets/images/black-message.svg') }}" alt="">
-                  <p>55 messages</p>
-                </div>
-                <div class="tool-2">
-                  <img src="{{ asset('theme_assets/images/site-tool.svg') }}" alt="">
-                  <p>Shares</p>
-                </div>
-              </div>
-            </div>
-            <div class="like-comment">
-              <div class="like">
-                <img src="{{ asset('theme_assets/images/like-btn.svg') }}" alt="">
-                <p>Like</p>
-              </div>
-              <div class="comment">
-                <img src="{{ asset('theme_assets/images/red-message.svg') }}" alt="">
-                <p>Comment</p>
-              </div>
-              <div class="share">
-                <img src="{{ asset('theme_assets/images/red-chain.svg') }}" alt="">
-                <p>Share</p>
-              </div>
-            </div>
-          </div>
-          <div class="search-share">
-            <div class="search-p-user">
-              <img src="{{ asset('theme_assets/images/profile-user.png') }}" alt="">
-            </div>
-            <div class="search-bar-nav">
-              <div class="mb-3">
-                <!-- <label for="exampleFormControlInput9" class="form-label">Email address</label> -->
-                <input type="email" class="form-control" id="exampleFormControlInput9" placeholder="write a comment.....">
-              </div>
-            </div>
-            <div class="paper-plan-share">
-              <img src="{{ asset('theme_assets/images/paper-plan.svg') }}" alt="">
-            </div>
-          </div>
-        </div>
-        <!-- ####################################### -->
+        @foreach ($feedPosts as $post)
+          <x-frontend.feed-post
+            :avatar="$post['avatar']"
+            :name="$post['name']"
+            :published-at="$post['publishedAt']"
+            :content="$postContent"
+            :image="$post['image']"
+          />
+        @endforeach
       </div>
     </div>
   </div>

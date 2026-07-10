@@ -1,3 +1,34 @@
+@php
+    $sidebarOptions = [
+        ['icon' => 'theme_assets/images/boxes-shape.svg', 'href' => 'index.php', 'label' => 'News Feed'],
+        ['icon' => 'theme_assets/images/icon-new-1.svg', 'href' => 'user-screen-2.php', 'label' => 'Explore'],
+        ['icon' => 'theme_assets/images/broken-chain.svg', 'href' => 'kindness-chain.php', 'label' => 'Kindness Chain'],
+        ['icon' => 'theme_assets/images/icon-new-3.svg', 'label' => 'Random Act'],
+        ['icon' => 'theme_assets/images/broken-chain.svg', 'href' => 'my-kindness-chain.php', 'label' => 'My Kindness Chain'],
+        ['icon' => 'theme_assets/images/icon-new-4.svg', 'href' => 'favorites.php', 'label' => 'Favorite'],
+        ['icon' => 'theme_assets/images/icon-new-5.svg', 'label' => 'Notifications'],
+        ['icon' => 'theme_assets/images/icon-new-6.svg', 'href' => 'chat-screen.php', 'label' => 'Message'],
+        ['icon' => 'theme_assets/images/broken-chain.svg', 'label' => 'Start New Chain'],
+        ['icon' => 'theme_assets/images/icon-new-7.svg', 'href' => 'user-screen-4.php', 'label' => 'Market Place'],
+        ['iconClass' => 'fa-solid fa-users', 'href' => 'groups.php', 'label' => 'Groups'],
+    ];
+
+    $friends = [
+        ['image' => 'theme_assets/images/cynthia-cox.png', 'name' => 'Cynthia Cox', 'lastSeen' => '11min'],
+        ['image' => 'theme_assets/images/side-bar-user-1.png', 'name' => 'Danny Quinn', 'online' => true],
+        ['image' => 'theme_assets/images/side-bar-user-2.png', 'name' => 'Morgan', 'lastSeen' => '11min'],
+        ['image' => 'theme_assets/images/side-bar-user-3.png', 'name' => 'Stanley Burton', 'online' => true],
+        ['image' => 'theme_assets/images/side-bar-user-4.png', 'name' => 'Allen Anderson', 'online' => true],
+        ['image' => 'theme_assets/images/side-bar-user-5.png', 'name' => 'Lucas West', 'lastSeen' => '11min'],
+        ['image' => 'theme_assets/images/side-bar-user-6.png', 'name' => 'Danny Moore', 'lastSeen' => '11min'],
+        ['image' => 'theme_assets/images/side-bar-user-7.png', 'name' => 'Jason Gutrierrez', 'online' => true],
+        ['image' => 'theme_assets/images/side-bar-user-8.png', 'name' => 'Jesus Cooper', 'online' => true],
+        ['image' => 'theme_assets/images/side-bar-user-9.png', 'name' => 'Joshua Hunt', 'lastSeen' => '11min'],
+        ['image' => 'theme_assets/images/side-bar-user-10.png', 'name' => 'Jimmy Maxell', 'online' => true],
+        ['image' => 'theme_assets/images/side-bar-user-4.png', 'name' => 'Allen Anderson', 'online' => true],
+    ];
+@endphp
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -66,184 +97,39 @@
         </section>
     </header>
     <div class="left-side-bar">
-      <div class="user-info">
-        <img src="{{ asset('theme_assets/images/user-profile.png')}}" alt="">
-        <p>Noah Olivia Fernandes<br> <span>@nolivia</span></p>
-      </div>
-       <div class="opt-1">
-        <img src="{{ asset('theme_assets/images/boxes-shape.svg')}}" alt="">
-        <a href="index.php"><p>News Feed</p></a>
-       </div>
-       <div class="opt-1">
-        <img src="{{ asset('theme_assets/images/icon-new-1.svg')}}" alt="">
-        <a href="user-screen-2.php"><p>Explore</p></a>
-       </div>
-       <div class="opt-1">
-        <img src="{{ asset('theme_assets/images/broken-chain.svg')}}" alt="">
-        <a href="kindness-chain.php"><p>Kindness Chain</p></a>
-       </div>
-       <div class="opt-1">
-        <img src="{{ asset('theme_assets/images/icon-new-3.svg')}}" alt="">
-        <p>Random Act</p>
-       </div>
-       <div class="opt-1">
-        <img src="{{ asset('theme_assets/images/broken-chain.svg')}}" alt="">
-        <a href="my-kindness-chain.php"><p>My Kindness Chain</p></a>
-       </div>
-       <div class="opt-1">
-        <img src="{{ asset('theme_assets/images/icon-new-4.svg')}}" alt="">
-        <a href="favorites.php"><p>Favorite</p></a>
-       </div>
-       <div class="opt-1">
-        <img src="{{ asset('theme_assets/images/icon-new-5.svg')}}" alt="">
-        <p>Notifications</p>
-       </div>
-       <div class="opt-1">
-        <img src="{{ asset('theme_assets/images/icon-new-6.svg')}}" alt="">
-        <a href="chat-screen.php"><p>Message</p></a>
-       </div>
-       <div class="opt-1">
-        <img src="{{ asset('theme_assets/images/broken-chain.svg')}}" alt="">
-        <p>Start New Chain</p>
-       </div>
-       <div class="opt-1">
-        <img src="{{ asset('theme_assets/images/icon-new-7.svg')}}" alt="">
-        <a href="user-screen-4.php"><p>Market Place</p></a>
-       </div>
-	    <div class="opt-1">
-		  <i class="fa-solid fa-users"></i>
-		  <a href="groups.php"><p>Groups</p></a>
-		</div>
+        <div class="user-info">
+            <img src="{{ asset('theme_assets/images/user-profile.png') }}" alt="">
+            <p>Noah Olivia Fernandes<br> <span>@nolivia</span></p>
+        </div>
+        @foreach ($sidebarOptions as $option)
+            <x-frontend.sidebar-option
+                :icon="$option['icon'] ?? null"
+                :icon-class="$option['iconClass'] ?? null"
+                :href="$option['href'] ?? null"
+                :label="$option['label']"
+            />
+        @endforeach
     </div>
-	<main class="app-container" >
+    <main class="app-container">
+        @yield('content')
 
-	@yield('content')
-
-
-     <div class="friend-list">
-        <div class="freind_suggest_heading">
-            <h4>Your Freinds</h4>
-        </div>
-        <div class="user_profile_left">
-            <div class="user_img_left">
-                <img src="{{ asset('theme_assets/images/cynthia-cox.png')}}" alt="">
-                <h2>Cynthia Cox</h2>
+        <div class="friend-list">
+            <div class="freind_suggest_heading">
+                <h4>Your Freinds</h4>
             </div>
-            <div class="user_lsat_status online_status">
-               <span>11min</span>
-            </div>
-        </div>
-        <div class="user_profile_left">
-            <div class="user_img_left">
-                <img src="{{ asset('theme_assets/images/side-bar-user-1.png')}}" alt="">
-                <h2>Danny Quinn</h2>
-            </div>
-            <div class="user_lsat_status online_status">
-               <!--<span>11min</span>-->
-               <img src="{{ asset('theme_assets/images/Oval-green-sign-dot.svg')}}" alt="">
+            @foreach ($friends as $friend)
+                <x-frontend.friend-list-item
+                    :image="$friend['image']"
+                    :name="$friend['name']"
+                    :last-seen="$friend['lastSeen'] ?? null"
+                    :online="$friend['online'] ?? false"
+                />
+            @endforeach
+            <div class="input_user_search">
+                <span><i class="fa-solid fa-magnifying-glass"></i></span>
+                <input type="text" placeholder="search....">
             </div>
         </div>
-        <div class="user_profile_left">
-            <div class="user_img_left">
-                <img src="{{ asset('theme_assets/images/side-bar-user-2.png')}}" alt="">
-                <h2>Morgan</h2>
-            </div>
-            <div class="user_lsat_status online_status">
-               <span>11min</span>
-            </div>
-        </div>
-        <div class="user_profile_left">
-            <div class="user_img_left">
-                <img src="{{ asset('theme_assets/images/side-bar-user-3.png')}}" alt="">
-                <h2>Stanley Burton</h2>
-            </div>
-            <div class="user_lsat_status online_status">
-               <!--<span>11min</span>-->
-               <img src="{{ asset('theme_assets/images/Oval-green-sign-dot.svg')}}" alt="">
-            </div>
-        </div>
-        <div class="user_profile_left">
-            <div class="user_img_left">
-                <img src="{{ asset('theme_assets/images/side-bar-user-4.png')}}" alt="">
-                <h2>Allen Anderson</h2>
-            </div>
-            <div class="user_lsat_status online_status">
-               <!--<span>11min</span>-->
-               <img src="{{ asset('theme_assets/images/Oval-green-sign-dot.svg')}}" alt="">
-            </div>
-        </div>
-        <div class="user_profile_left">
-            <div class="user_img_left">
-                <img src="{{ asset('theme_assets/images/side-bar-user-5.png')}}" alt="">
-                <h2>Lucas West</h2>
-            </div>
-            <div class="user_lsat_status online_status">
-               <span>11min</span>
-            </div>
-        </div>
-        <div class="user_profile_left">
-            <div class="user_img_left">
-                <img src="{{ asset('theme_assets/images/side-bar-user-6.png')}}" alt="">
-                <h2>Danny Moore</h2>
-            </div>
-            <div class="user_lsat_status online_status">
-               <span>11min</span>
-            </div>
-        </div>
-        <div class="user_profile_left">
-            <div class="user_img_left">
-                <img src="{{ asset('theme_assets/images/side-bar-user-7.png')}}" alt="">
-                <h2>Jason Gutrierrez</h2>
-            </div>
-            <div class="user_lsat_status online_status">
-               <!--<span>11min</span>-->
-               <img src="{{ asset('theme_assets/images/Oval-green-sign-dot.svg')}}" alt="">
-            </div>
-        </div>
-        <div class="user_profile_left">
-            <div class="user_img_left">
-                <img src="{{ asset('theme_assets/images/side-bar-user-8.png')}}" alt="">
-                <h2>Jesus Cooper</h2>
-            </div>
-            <div class="user_lsat_status online_status">
-               <!--<span>11min</span>-->
-               <img src="{{ asset('theme_assets/images/Oval-green-sign-dot.svg')}}" alt="">
-            </div>
-        </div>
-        <div class="user_profile_left">
-            <div class="user_img_left">
-                <img src="{{ asset('theme_assets/images/side-bar-user-9.png')}}" alt="">
-                <h2>Joshua Hunt</h2>
-            </div>
-            <div class="user_lsat_status online_status">
-               <span>11min</span>
-            </div>
-        </div>
-        <div class="user_profile_left">
-            <div class="user_img_left">
-                <img src="{{ asset('theme_assets/images/side-bar-user-10.png')}}" alt="">
-                <h2>Jimmy Maxell</h2>
-            </div>
-            <div class="user_lsat_status online_status">
-               <!--<span>11min</span>-->
-               <img src="{{ asset('theme_assets/images/Oval-green-sign-dot.svg')}}" alt="">
-            </div>
-        </div>
-        <div class="user_profile_left">
-            <div class="user_img_left">
-                <img src="{{ asset('theme_assets/images/side-bar-user-4.png')}}" alt="">
-                <h2>Allen Anderson</h2>
-            </div>
-            <div class="user_lsat_status online_status">
-               <!--<span>11min</span>-->
-               <img src="{{ asset('theme_assets/images/Oval-green-sign-dot.svg')}}" alt="">
-            </div>
-        </div>
-        <div class="input_user_search">
-            <span><i class="fa-solid fa-magnifying-glass"></i></span>
-            <input type="text" placeholder="search....">
-        </div>
-     </div>
 </main>
 <script src="{{ asset('theme_assets/js/jquery.min.js') }}"></script>
 <script  src="{{ asset('theme_assets/js/bootstrap.min.js') }}"></script>
