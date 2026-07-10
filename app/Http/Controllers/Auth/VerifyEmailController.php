@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\RedirectResponse;
+use RuntimeException;
 
 class VerifyEmailController extends Controller
 {
@@ -18,9 +19,11 @@ class VerifyEmailController extends Controller
             return redirect()->intended(route('dashboard', absolute: false).'?verified=1');
         }
 
-        if ($request->user()->markEmailAsVerified()) {
-            event(new Verified($request->user()));
+        if (! $request->user()->markEmailAsVerified()) {
+            throw new RuntimeException('Failed to mark email address as verified for user ['.$request->user()->getKey().'].');
         }
+
+        event(new Verified($request->user()));
 
         return redirect()->intended(route('dashboard', absolute: false).'?verified=1');
     }
